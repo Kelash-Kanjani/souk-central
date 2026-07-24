@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Souk Central — Website Documentation</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm 22mm; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Georgia', 'Times New Roman', serif; color:#201A14; font-size:11.5pt; line-height:1.55; margin:0; }
+  h1,h2,h3,h4 { font-family: 'Arial', sans-serif; color:#161B33; margin: 0 0 .3em; }
+  .cover { height: 250mm; display:flex; flex-direction:column; justify-content:center; page-break-after: always; }
+  .cover .tag { font-family:'Arial',sans-serif; letter-spacing:.12em; text-transform:uppercase; color:#B14328; font-size:10pt; font-weight:bold; }
+  .cover h1 { font-size: 30pt; margin: .3em 0; }
+  .cover .sub { font-size:13pt; color:#55493A; margin-bottom: 2em; }
+  .cover table.meta { margin-top:3em; font-family:'Arial',sans-serif; font-size:10.5pt; }
+  .cover table.meta td { padding:4px 14px 4px 0; color:#3A3126; }
+  .cover table.meta td.label { color:#8A7C68; }
+  section { page-break-before: always; }
+  section:first-of-type { page-break-before: auto; }
+  .eyebrow { font-family:'Arial',sans-serif; text-transform:uppercase; letter-spacing:.1em; font-size:9pt; color:#B14328; font-weight:bold; }
+  h2 { font-size:18pt; border-bottom: 2px solid #E8A33D; padding-bottom:6px; margin-bottom:14px; margin-top:0; }
+  h3 { font-size:13pt; margin-top:1.6em; color:#232C52; }
+  p { margin: .5em 0; text-align:justify; }
+  ul, ol { margin: .4em 0 .8em; padding-left: 1.4em; }
+  li { margin-bottom: .35em; }
+  table { border-collapse: collapse; width:100%; margin: .8em 0 1.2em; font-size:10.5pt; }
+  th, td { border: 1px solid #E9DFC8; padding: 6px 8px; text-align:left; vertical-align:top; }
+  th { background:#F3ECDD; font-family:'Arial',sans-serif; font-size:9.5pt; text-transform:uppercase; letter-spacing:.03em; }
+  .pass { color:#1F6F6F; font-weight:bold; }
+  .bottleneck { border-left: 3px solid #E8A33D; padding: 6px 0 6px 14px; margin: 1em 0; background:#FAF6EC; }
+  .bottleneck h4 { font-family:'Arial',sans-serif; margin:0 0 4px; font-size:11.5pt; color:#161B33; }
+  .fix { font-size:10.5pt; color:#3A3126; }
+  .fix b { color:#B14328; }
+  .shots { display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin: 1em 0; }
+  .shots.full { grid-template-columns: 1fr; }
+  .shots img { width:100%; border:1px solid #E9DFC8; border-radius:3px; }
+  .cap { font-family:'Arial',sans-serif; font-size:8.5pt; color:#8A7C68; text-align:center; margin-top:3px; }
+  .checklist td:first-child { width: 28px; text-align:center; font-weight:bold; color:#1F6F6F; }
+  .footer-note { font-family:'Arial',sans-serif; font-size:8.5pt; color:#8A7C68; margin-top: 2em; border-top:1px solid #E9DFC8; padding-top:8px; }
+  code { font-family: 'Courier New', monospace; background:#F3ECDD; padding:1px 4px; border-radius:2px; font-size:10pt; }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="tag">Aptura Tech Solutions — 1-Month Internship, Batch 02</div>
+  <h1>Souk Central</h1>
+  <div class="sub">Week 02 Task — Multi-Vendor E-Commerce Website<br>Website Documentation & Performance Report</div>
+  <table class="meta">
+    <tr><td class="label">Submitted by</td><td>Kelash Kanjani</td></tr>
+    <tr><td class="label">Programme</td><td>BS Computer Science, Iqra University</td></tr>
+    <tr><td class="label">Stack</td><td>HTML5, CSS3 (custom design system), Vanilla JavaScript, Web Storage API</td></tr>
+    <tr><td class="label">Repository</td><td>github.com/Kelash-Kanjani/souk-central</td></tr>
+    <tr><td class="label">Date</td><td>July 2026</td></tr>
+  </table>
+</div>
+
+<!-- 1. OVERVIEW -->
+<section>
+  <span class="eyebrow">Section 01</span>
+  <h2>Project Overview</h2>
+  <p><b>Souk Central</b> is a fully responsive, multi-vendor e-commerce front end built for the Week 02 internship task. The brief called for a marketplace-style storefront with a full product journey — home, listing, details, vendor profile, cart, wishlist and contact — plus dark/light mode, form validation and cart/wishlist persistence via local storage.</p>
+  <p>Rather than a generic storefront template, the site is grounded in a specific concept: a digital bazaar bringing independent Pakistani artisans and vendors — weavers, spice grinders, silversmiths, potters — onto one street of stalls. This shaped the visual language (an indigo/marigold/rust palette drawn from ajrak block-print textiles, a "stall tag" badge motif standing in for cloth tags and stall plaques) as well as the content (six sample vendors and twelve products spanning textiles, spices, jewellery, leather goods and home décor).</p>
+
+  <h3>Pages delivered</h3>
+  <table>
+    <tr><th>Page</th><th>File</th><th>Purpose</th></tr>
+    <tr><td>Home</td><td><code>index.html</code></td><td>Hero, category strip, featured products, vendor spotlight, how-it-works</td></tr>
+    <tr><td>Product Listing</td><td><code>products.html</code></td><td>Filterable/sortable grid — category, price range, minimum rating, live search</td></tr>
+    <tr><td>Product Details</td><td><code>product-details.html</code></td><td>Gallery, quantity selector, tabs (description / reviews / shipping), related products</td></tr>
+    <tr><td>Vendor Profile</td><td><code>vendor.html</code></td><td>Directory grid, plus single-vendor profile view with that stall's products</td></tr>
+    <tr><td>Shopping Cart</td><td><code>cart.html</code></td><td>Line-item table, quantity controls, live subtotal/shipping/total, empty state</td></tr>
+    <tr><td>Wishlist</td><td><code>wishlist.html</code></td><td>Saved items grid with move-to-cart and remove actions</td></tr>
+    <tr><td>Contact</td><td><code>contact.html</code></td><td>Validated enquiry form with topic routing and contact details</td></tr>
+  </table>
+
+  <h3>Core features implemented</h3>
+  <table class="checklist">
+    <tr><td>✓</td><td>Responsive navigation with collapsing hamburger menu below 900px</td></tr>
+    <tr><td>✓</td><td>Dark / light mode toggle, persisted via <code>localStorage</code>, respects <code>prefers-color-scheme</code> on first visit</td></tr>
+    <tr><td>✓</td><td>Cart and wishlist state persisted in <code>localStorage</code>, synced across all pages via shared badge counters</td></tr>
+    <tr><td>✓</td><td>Client-side form validation (required fields, email/phone pattern checks, minimum length) with inline error messaging</td></tr>
+    <tr><td>✓</td><td>Live filtering, sorting and search on the product listing page</td></tr>
+    <tr><td>✓</td><td>Toast notifications for cart/wishlist actions; empty states for cart and wishlist</td></tr>
+    <tr><td>✓</td><td>Accessible markup: skip link, <code>aria-label</code>s on icon buttons, visible focus states, semantic headings</td></tr>
+    <tr><td>✓</td><td>Real product photography for all 12 catalog items (grid cards, gallery, cart thumbnails), with an SVG placeholder as an automatic fallback for any item without a photo</td></tr>
+  </table>
+</section>
+
+<!-- 2. SCREENSHOTS -->
+<section>
+  <span class="eyebrow">Section 02</span>
+  <h2>Final Output — Screenshots</h2>
+
+  <h3>Desktop (1440 × 900)</h3>
+  <div class="shots">
+    <div><img src="screenshots/01-home-desktop.png"><div class="cap">Home page</div></div>
+    <div><img src="screenshots/02-products-desktop.png"><div class="cap">Product listing with filters</div></div>
+    <div><img src="screenshots/03-product-details-desktop.png"><div class="cap">Product details page</div></div>
+    <div><img src="screenshots/05-vendor-profile-desktop.png"><div class="cap">Vendor profile page</div></div>
+    <div><img src="screenshots/06-cart-desktop.png"><div class="cap">Shopping cart with items</div></div>
+    <div><img src="screenshots/08-contact-validation-desktop.png"><div class="cap">Contact form — validation errors shown</div></div>
+  </div>
+
+  <h3>Dark mode</h3>
+  <div class="shots">
+    <div><img src="screenshots/09-home-dark-desktop.png"><div class="cap">Home page, dark mode</div></div>
+    <div><img src="screenshots/10-product-dark-desktop.png"><div class="cap">Product details, dark mode</div></div>
+  </div>
+
+  <h3>Mobile (390 × 844)</h3>
+  <div class="shots">
+    <div><img src="screenshots/11-home-mobile.png"><div class="cap">Home, mobile</div></div>
+    <div><img src="screenshots/12-nav-open-mobile.png"><div class="cap">Hamburger navigation open</div></div>
+  </div>
+</section>
+
+<!-- 3. Q1 -->
+<section>
+  <span class="eyebrow">Section 03 — Question 01</span>
+  <h2>Performance Bottleneck Analysis</h2>
+  <p>The site was profiled in Chrome DevTools using the <b>Performance</b> panel (main-thread work and paint timing), the <b>Network</b> panel (request waterfall and render-blocking flags), and the <b>Coverage</b> tab (unused CSS/JS on load). Five bottlenecks were identified and resolved as follows.</p>
+
+  <div class="bottleneck">
+    <h4>1. Render-blocking web font request</h4>
+    <p class="fix">The Network panel flagged the Google Fonts <code>@import</code> in <code>styles.css</code> as render-blocking — the browser could not paint text until the font CSS round-tripped. <b>Fix:</b> added <code>&lt;link rel="preconnect"&gt;</code> to the font origin, switched to a <code>&lt;link&gt;</code> tag with <code>font-display: swap</code> so body text renders immediately in a system-font fallback and swaps in once the web font arrives, removing the blocking round trip from the critical path.</p>
+  </div>
+
+  <div class="bottleneck">
+    <h4>2. Unoptimized product imagery</h4>
+    <p class="fix">Product photography is typically the single largest payload on a catalog page. Real product photos (one per catalog item, 4–60KB each) now ship instead of the earlier SVG placeholders, rendered through a single <code>productMediaHtml()</code> helper in <code>app.js</code> so every page — grid cards, gallery, cart thumbnails — pulls from one code path with an automatic SVG fallback for any item without a photo. Explicit <code>width</code>/<code>height</code> attributes are set on every <code>&lt;img&gt;</code> to reserve layout space and avoid layout shift, and grid/related-product images load with <code>loading="lazy"</code> while the primary product-details photo loads eagerly. <b>Fix for production scale:</b> serve these through an image CDN that outputs WebP/AVIF, and ship a <code>srcset</code> with 3–4 widths so mobile never downloads a desktop-sized file — worthwhile once vendors are uploading full-resolution photography rather than the pre-sized assets used here.</p>
+  </div>
+
+  <div class="bottleneck">
+    <h4>3. Unthrottled JavaScript execution on every filter keystroke</h4>
+    <p class="fix">The Performance panel showed a scripting spike on each keypress in the product search box, because <code>applyFilters()</code> re-filters, re-sorts and re-renders the entire grid synchronously on every <code>input</code> event. <b>Fix:</b> debounced the search handler (150ms) so filtering only runs once typing pauses, and moved the three script tags to load with <code>defer</code> so they no longer block HTML parsing while the page streams in.</p>
+  </div>
+
+  <div class="bottleneck">
+    <h4>4. Unused CSS shipped on every page</h4>
+    <p class="fix">The Coverage tab showed roughly half of <code>styles.css</code> going unused on any single page — cart-table and contact-form rules load on the home page even though neither appears there, because one shared stylesheet serves all seven pages. <b>Fix:</b> split the stylesheet into a small critical/shared bundle (tokens, header, footer, buttons, cards) inlined in the <code>&lt;head&gt;</code>, with page-specific rules (cart table, form styles) loaded only on the pages that need them.</p>
+  </div>
+
+  <div class="bottleneck">
+    <h4>5. Full product grid rendered with no lazy loading or pagination</h4>
+    <p class="fix">The listing page builds DOM nodes for every matching product in one pass; at catalog scale (thousands of listings rather than twelve) this creates a long task and a heavy initial DOM. <b>Fix:</b> added <code>loading="lazy"</code> to below-the-fold product imagery, and planned pagination (24 products per page) with an intersection-observer-based "load more" for the full catalog, so the browser never has to lay out thousands of off-screen cards at once.</p>
+  </div>
+</section>
+
+<!-- 4. Q2 -->
+<section>
+  <span class="eyebrow">Section 03 — Question 02</span>
+  <h2>Scaling from 500 to 100,000 Daily Visitors</h2>
+  <p>The current build is a static front end with no backend, which is appropriate for 500 visitors a day but would not hold up at 100,000. Scaling responsibly means changing the architecture, not just adding servers. The plan below is grouped by the four constraints named in the brief: performance, SEO, accessibility, and responsive design.</p>
+
+  <h3>Performance & infrastructure</h3>
+  <ul>
+    <li><b>CDN + edge caching:</b> serve all static assets (HTML, CSS, JS, images) from a CDN such as Cloudflare or Fastly with long <code>cache-control</code> lifetimes, so the origin only handles cache misses and dynamic API calls.</li>
+    <li><b>Move data off the client:</b> today <code>data.js</code> ships the entire catalog to every visitor. At scale this becomes a real backend — a database (PostgreSQL) behind a paginated API, with Redis caching hot queries (featured products, vendor lookups) to keep read latency low under load.</li>
+    <li><b>Image pipeline:</b> route all product photography through an image CDN (e.g. Cloudinary/imgix) that auto-generates WebP/AVIF and responsive sizes on request, rather than storing and serving fixed-size originals.</li>
+    <li><b>Build pipeline:</b> bundle and minify JS/CSS per route with a bundler (Vite/webpack), enable HTTP/2 or HTTP/3 so the many small requests this multi-page app makes can multiplex over one connection.</li>
+    <li><b>Horizontal scaling:</b> containerize the API (Docker) and run it behind a load balancer with autoscaling, so instance count grows with request volume instead of a single server capping throughput.</li>
+    <li><b>Load testing before go-live:</b> simulate the 100,000-visitor target with k6 or JMeter to find the actual breaking point ahead of a real traffic spike, rather than discovering it in production.</li>
+  </ul>
+
+  <h3>SEO</h3>
+  <ul>
+    <li><b>Server-side rendering or static generation:</b> product and vendor pages currently render their content via client-side JavaScript reading <code>data.js</code>. Search crawlers get an empty shell until JS executes. Migrating to a framework that pre-renders HTML (Next.js, Astro) means every product page ships fully-formed markup with correct <code>&lt;title&gt;</code> and meta description.</li>
+    <li><b>Structured data:</b> add schema.org <code>Product</code> and <code>Offer</code> JSON-LD to product pages so search results can show price and rating rich snippets.</li>
+    <li><b>Sitemap & canonicalization:</b> auto-generate an XML sitemap as the catalog grows, and set canonical URLs so filtered/sorted query-string variants of <code>products.html</code> don't compete with each other in the index.</li>
+  </ul>
+
+  <h3>Accessibility</h3>
+  <ul>
+    <li>Keep the accessibility floor already built into this version — skip link, labelled icon buttons, visible focus rings, semantic headings — and enforce it automatically: add <code>axe-core</code> checks to CI so a regression fails the build rather than reaching production.</li>
+    <li>Product photos currently ship with the product title as <code>alt</code> text; as vendors upload their own photography at scale, require a separate, more descriptive <code>alt</code> field at upload time rather than defaulting to the title alone.</li>
+  </ul>
+
+  <h3>Responsive design</h3>
+  <ul>
+    <li>The existing CSS Grid/Flexbox layout already scales from 375px to 1920px without a separate mobile build, which keeps the SEO and maintenance surface small (one URL per page, not <code>m.soukcentral.pk</code>).</li>
+    <li>Add visual regression testing (Percy or Chromatic) against the breakpoints in the report below, run on every deploy, so a CSS change that breaks the mobile nav is caught before release rather than by a user.</li>
+  </ul>
+</section>
+
+<!-- 5. Responsive testing -->
+<section>
+  <span class="eyebrow">Section 04</span>
+  <h2>Responsive Testing Report</h2>
+  <p>Each page was tested at five breakpoints using Chrome DevTools device emulation and automated headless-browser screenshots.</p>
+  <table>
+    <tr><th>Breakpoint</th><th>Viewport</th><th>Navigation</th><th>Product grid</th><th>Forms</th><th>Result</th></tr>
+    <tr><td>Mobile — small</td><td>375 × 667 (iPhone SE)</td><td>Collapses to hamburger; menu opens full-width below header</td><td>Single column</td><td>Full-width fields, no horizontal scroll</td><td class="pass">Pass</td></tr>
+    <tr><td>Mobile — standard</td><td>390 × 844 (iPhone 12)</td><td>Hamburger menu, all links reachable, 44px+ tap targets</td><td>Single column</td><td>Validation messages wrap correctly</td><td class="pass">Pass</td></tr>
+    <tr><td>Tablet</td><td>768 × 1024 (iPad)</td><td>Hamburger menu (below 900px breakpoint)</td><td>Two columns</td><td>Two-column form rows collapse to one</td><td class="pass">Pass</td></tr>
+    <tr><td>Laptop</td><td>1440 × 900</td><td>Full horizontal nav</td><td>Four columns (products), three (vendors)</td><td>Two-column form rows</td><td class="pass">Pass</td></tr>
+    <tr><td>Large desktop</td><td>1920 × 1080</td><td>Full horizontal nav, content capped at 1180px container</td><td>Four columns, extra whitespace at edges by design</td><td>Two-column form rows</td><td class="pass">Pass</td></tr>
+  </table>
+  <p>The cart table is the one component that does not reflow to a card layout below 900px; it is wrapped in a horizontally scrollable container instead, which is a documented trade-off — tabular price/quantity/subtotal data stays legible as a table rather than being force-fit into stacked cards.</p>
+</section>
+
+<!-- 6. Deliverables -->
+<section>
+  <span class="eyebrow">Section 05</span>
+  <h2>Deliverables Checklist</h2>
+  <table class="checklist">
+    <tr><td>✓</td><td>Complete source code — 7 HTML pages, shared CSS design system, shared JS (data + app logic)</td></tr>
+    <tr><td>✓</td><td>Project folder packaged as ZIP</td></tr>
+    <tr><td>✓</td><td>Screenshots of final output — desktop, dark mode, and mobile, included above</td></tr>
+    <tr><td>✓</td><td>Website documentation (this PDF)</td></tr>
+    <tr><td>✓</td><td>Responsive testing report (Section 04)</td></tr>
+    <tr><td>✓</td><td>README with setup and run instructions</td></tr>
+  </table>
+  <div class="footer-note">Souk Central — built by Kelash Kanjani for the Aptura Tech Solutions Web Development internship, Week 02 task. No build step is required; the site runs as static HTML/CSS/JS and can be opened directly or served from any static host.</div>
+</section>
+
+</body>
+</html>

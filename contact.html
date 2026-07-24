@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us — Souk Central</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner container">
+    <a href="index.html" class="brand"><span class="mark">SC</span> Souk Central</a>
+    <button class="nav-toggle" data-nav-toggle aria-label="Toggle navigation" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="main-nav" data-main-nav aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Shop</a></li>
+        <li><a href="vendor.html">Vendors</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" data-theme-toggle><span class="theme-icon">☾</span><span class="theme-label">Dark</span></button>
+        <a href="wishlist.html" class="icon-btn" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          <span class="badge-count" data-wishlist-count style="display:none">0</span>
+        </a>
+        <a href="cart.html" class="icon-btn" aria-label="Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+          <span class="badge-count" data-cart-count style="display:none">0</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-banner">
+    <div class="container">
+      <span class="eyebrow">We're behind the counter</span>
+      <h1 style="margin:.3rem 0 .2rem;">Get in touch</h1>
+      <p>Questions about an order, a vendor, or becoming one yourself — send us a note.</p>
+    </div>
+  </div>
+
+  <div class="container section">
+    <div class="breadcrumb"><a href="index.html">Home</a><span class="sep">/</span>Contact</div>
+
+    <div class="contact-grid">
+      <div>
+        <div class="form-success" id="formSuccess">Thanks — your message has been sent. A member of our team will reply within 1–2 business days.</div>
+
+        <form id="contactForm" novalidate>
+          <div class="form-grid">
+            <div class="form-row-2">
+              <div class="field">
+                <label for="fullName">Full name <span class="req">*</span></label>
+                <input type="text" id="fullName" name="fullName" required minlength="2" autocomplete="name">
+                <span class="error-msg">Please enter your full name (at least 2 characters).</span>
+              </div>
+              <div class="field">
+                <label for="email">Email address <span class="req">*</span></label>
+                <input type="email" id="email" name="email" required autocomplete="email">
+                <span class="error-msg">Please enter a valid email address.</span>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="phone">Phone number</label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="03xx-xxxxxxx">
+                <span class="error-msg">Please enter a valid phone number.</span>
+              </div>
+              <div class="field">
+                <label for="topic">Topic <span class="req">*</span></label>
+                <select id="topic" name="topic" required>
+                  <option value="">Select a topic…</option>
+                  <option value="order">Order support</option>
+                  <option value="vendor">Becoming a vendor</option>
+                  <option value="partnership">Partnership</option>
+                  <option value="other">Something else</option>
+                </select>
+                <span class="error-msg">Please choose a topic.</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="message">Message <span class="req">*</span></label>
+              <textarea id="message" name="message" required minlength="10" placeholder="Tell us how we can help…"></textarea>
+              <span class="error-msg">Please enter a message of at least 10 characters.</span>
+            </div>
+            <button type="submit" class="btn btn-primary" style="justify-self:start;">Send message</button>
+          </div>
+        </form>
+      </div>
+
+      <div>
+        <h3>Souk Central HQ</h3>
+        <div class="contact-info-item">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <div><strong>Address</strong><p style="margin:.2rem 0; color:var(--text-muted);">Shahrah-e-Faisal, Karachi, Sindh, Pakistan</p></div>
+        </div>
+        <div class="contact-info-item">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/></svg></span>
+          <div><strong>Phone</strong><p style="margin:.2rem 0; color:var(--text-muted);">+92 21 111 768 587</p></div>
+        </div>
+        <div class="contact-info-item">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg></span>
+          <div><strong>Email</strong><p style="margin:.2rem 0; color:var(--text-muted);">hello@soukcentral.pk</p></div>
+        </div>
+        <div class="contact-info-item">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+          <div><strong>Hours</strong><p style="margin:.2rem 0; color:var(--text-muted);">Mon–Sat, 10am–7pm PKT</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><a href="index.html" class="brand" style="color:#fff;"><span class="mark">SC</span> Souk Central</a><p style="margin-top:.9rem; font-size:.85rem; max-width:32ch;">A multi-vendor bazaar bringing independent Pakistani makers online, one stall at a time.</p></div>
+    <div><h5>Shop</h5><ul><li><a href="products.html">All products</a></li><li><a href="vendor.html">All vendors</a></li><li><a href="wishlist.html">Wishlist</a></li><li><a href="cart.html">Cart</a></li></ul></div>
+    <div><h5>Company</h5><ul><li><a href="contact.html">Contact us</a></li><li><a href="#">Become a vendor</a></li><li><a href="#">About Souk Central</a></li></ul></div>
+    <div><h5>Support</h5><ul><li><a href="#">Shipping & returns</a></li><li><a href="#">FAQs</a></li><li><a href="contact.html">Help centre</a></li></ul></div>
+  </div>
+  <div class="container footer-bottom"><span>© 2026 Souk Central. Built for Aptura Tech Solutions internship task.</span><span>Karachi, Pakistan</span></div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  initFormValidation("#contactForm", () => {
+    const successBox = document.getElementById("formSuccess");
+    successBox.classList.add("show");
+    successBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(() => successBox.classList.remove("show"), 6000);
+  });
+</script>
+</body>
+</html>

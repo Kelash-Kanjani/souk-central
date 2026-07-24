@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pageTitle">Product Details — Souk Central</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner container">
+    <a href="index.html" class="brand"><span class="mark">SC</span> Souk Central</a>
+    <button class="nav-toggle" data-nav-toggle aria-label="Toggle navigation" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="main-nav" data-main-nav aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Shop</a></li>
+        <li><a href="vendor.html">Vendors</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" data-theme-toggle><span class="theme-icon">☾</span><span class="theme-label">Dark</span></button>
+        <a href="wishlist.html" class="icon-btn" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          <span class="badge-count" data-wishlist-count style="display:none">0</span>
+        </a>
+        <a href="cart.html" class="icon-btn" aria-label="Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+          <span class="badge-count" data-cart-count style="display:none">0</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <div class="breadcrumb" id="breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><a href="products.html">Shop</a><span class="sep">/</span><span id="crumbTitle">Product</span></div>
+  </div>
+
+  <div class="container section" style="padding-top:.5rem;" id="pdContent">
+    <!-- filled by JS -->
+  </div>
+
+  <div class="container section" style="padding-top:0;">
+    <div class="section-head"><div><span class="eyebrow">More from the lane</span><h2>You might also like</h2></div></div>
+    <div class="grid grid-4" id="relatedGrid"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><a href="index.html" class="brand" style="color:#fff;"><span class="mark">SC</span> Souk Central</a><p style="margin-top:.9rem; font-size:.85rem; max-width:32ch;">A multi-vendor bazaar bringing independent Pakistani makers online, one stall at a time.</p></div>
+    <div><h5>Shop</h5><ul><li><a href="products.html">All products</a></li><li><a href="vendor.html">All vendors</a></li><li><a href="wishlist.html">Wishlist</a></li><li><a href="cart.html">Cart</a></li></ul></div>
+    <div><h5>Company</h5><ul><li><a href="contact.html">Contact us</a></li><li><a href="#">Become a vendor</a></li><li><a href="#">About Souk Central</a></li></ul></div>
+    <div><h5>Support</h5><ul><li><a href="#">Shipping & returns</a></li><li><a href="#">FAQs</a></li><li><a href="contact.html">Help centre</a></li></ul></div>
+  </div>
+  <div class="container footer-bottom"><span>© 2026 Souk Central. Built for Aptura Tech Solutions internship task.</span><span>Karachi, Pakistan</span></div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  function ratingStars(){ return `<svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.2 1.4 6.5L10 15l-5.7 3.3 1.4-6.5L1 7.6l6.4-.7z"/></svg>`; }
+  function productCard(p){
+    const vendor = getVendor(p.vendorId);
+    return `
+    <article class="product-card">
+      <div class="product-media">
+        ${p.badge ? `<span class="stall-tag gold tag-corner">${p.badge}</span>` : ""}
+        <button class="wishlist-btn" data-wishlist-btn="${p.id}" aria-label="Save to wishlist" onclick="toggleWishlist('${p.id}', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+        </button>
+        ${productMediaHtml(p, {w:400, h:300})}
+      </div>
+      <div class="product-body">
+        <span class="product-vendor">${vendor.name} · ${vendor.stall}</span>
+        <h3 class="product-title"><a href="product-details.html?id=${p.id}">${p.title}</a></h3>
+        <div class="rating">${ratingStars()} ${p.rating} <span>(${p.reviews})</span></div>
+        <div class="product-price-row"><span class="price">${p.oldPrice ? `<span class="strike">${formatPKR(p.oldPrice)}</span>` : ""}${formatPKR(p.price)}</span></div>
+        <button class="btn btn-dark btn-block btn-sm add-cart-btn" onclick="addToCart('${p.id}',1)">Add to cart</button>
+      </div>
+    </article>`;
+  }
+
+  const params = new URLSearchParams(location.search);
+  const product = getProduct(params.get("id")) || PRODUCTS[0];
+  const vendor = getVendor(product.vendorId);
+
+  document.title = product.title + " — Souk Central";
+  document.getElementById("crumbTitle").textContent = product.title;
+
+  const sampleReviews = [
+    { name: "Ayesha R.", rating: 5, text: "Exactly as described — the print quality is beautiful and it arrived well packaged." },
+    { name: "Bilal K.", rating: 4, text: "Lovely piece, slightly smaller than I expected but the craftsmanship makes up for it." },
+    { name: "Sana M.", rating: 5, text: "Ordered a second one as a gift. The vendor even included a handwritten care note." }
+  ];
+
+  document.getElementById("pdContent").innerHTML = `
+    <div class="pd-grid">
+      <div>
+        <div class="pd-gallery-main" id="galleryMain">${productMediaHtml(product, {w:600, h:600, eager:true})}</div>
+        <div class="pd-thumbs">
+          <button class="active" data-thumb>${productMediaHtml(product, {w:120, h:120})}</button>
+          <button data-thumb>${productMediaHtml(product, {w:120, h:120})}</button>
+          <button data-thumb>${productMediaHtml(product, {w:120, h:120})}</button>
+          <button data-thumb>${productMediaHtml(product, {w:120, h:120})}</button>
+        </div>
+      </div>
+      <div>
+        ${product.badge ? `<span class="stall-tag gold">${product.badge}</span>` : ""}
+        <h1 class="pd-title">${product.title}</h1>
+        <div class="pd-meta">
+          <div class="rating">${ratingStars()} ${product.rating} <span>(${product.reviews} reviews)</span></div>
+          <span style="color:var(--text-muted); font-size:.85rem;">·</span>
+          <a href="vendor.html?id=${vendor.id}" style="font-size:.88rem;">${vendor.name}, ${vendor.stall}</a>
+        </div>
+        <div class="pd-price">${formatPKR(product.price)} ${product.oldPrice ? `<span class="strike" style="font-size:1rem;">${formatPKR(product.oldPrice)}</span>` : ""}</div>
+        <p class="pd-desc">${product.desc}</p>
+        <div class="qty-row">
+          <div class="qty-control">
+            <button type="button" aria-label="Decrease quantity" id="qtyMinus">−</button>
+            <input type="number" id="qtyInput" value="1" min="1" max="${product.stock}" aria-label="Quantity">
+            <button type="button" aria-label="Increase quantity" id="qtyPlus">+</button>
+          </div>
+          <span style="font-size:.82rem; color:var(--text-muted);">${product.stock} in stock</span>
+        </div>
+        <div class="pd-actions">
+          <button class="btn btn-primary" id="addCartBtn">Add to cart</button>
+          <button class="btn btn-outline" id="wishlistBtn" data-wishlist-btn="${product.id}">Save to wishlist</button>
+        </div>
+        <div class="pd-vendor-box">
+          <div class="vendor-avatar" style="width:48px;height:48px;font-size:1rem;">${vendor.initials}</div>
+          <div>
+            <strong>${vendor.name}</strong>
+            <div style="font-size:.82rem; color:var(--text-muted);">${vendor.city} · ${vendor.rating}★ (${vendor.reviews} reviews) · vendor since ${vendor.since}</div>
+          </div>
+          <a href="vendor.html?id=${vendor.id}" class="btn btn-sm btn-outline" style="margin-left:auto;">Visit stall</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="desc">Description</button>
+      <button class="tab-btn" data-tab="reviews">Reviews (${product.reviews})</button>
+      <button class="tab-btn" data-tab="shipping">Shipping</button>
+    </div>
+    <div class="tab-panel active" data-panel="desc">
+      <p style="max-width:70ch; color:var(--text-muted);">${product.desc} Every piece sold on Souk Central is made or sourced directly by the listed vendor — Souk Central does not hold central inventory.</p>
+    </div>
+    <div class="tab-panel" data-panel="reviews">
+      ${sampleReviews.map(r => `
+        <div class="review">
+          <div class="review-head"><strong style="color:var(--text);">${r.name}</strong><span>${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</span></div>
+          <p style="margin:0; color:var(--text-muted);">${r.text}</p>
+        </div>`).join("")}
+    </div>
+    <div class="tab-panel" data-panel="shipping">
+      <p style="color:var(--text-muted); max-width:70ch;">Dispatched directly by ${vendor.name} from ${vendor.city}, typically within 2–4 business days. Delivery across Pakistan takes 3–7 business days depending on region. Cash on delivery and card payments both supported at checkout.</p>
+    </div>
+  `;
+
+  // Quantity control
+  const qtyInput = document.getElementById("qtyInput");
+  document.getElementById("qtyMinus").addEventListener("click", () => { qtyInput.value = Math.max(1, Number(qtyInput.value) - 1); });
+  document.getElementById("qtyPlus").addEventListener("click", () => { qtyInput.value = Math.min(product.stock, Number(qtyInput.value) + 1); });
+  document.getElementById("addCartBtn").addEventListener("click", () => addToCart(product.id, Number(qtyInput.value) || 1));
+  document.getElementById("wishlistBtn").addEventListener("click", (e) => toggleWishlist(product.id, e.target));
+
+  // Tabs
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelector(`[data-panel="${btn.dataset.tab}"]`).classList.add("active");
+    });
+  });
+
+  // Thumbs
+  document.querySelectorAll("[data-thumb]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-thumb]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("galleryMain").innerHTML = btn.innerHTML;
+    });
+  });
+
+  // Related products
+  const related = PRODUCTS.filter(p => p.category === product.category && p.id !== product.id).slice(0,4);
+  document.getElementById("relatedGrid").innerHTML = (related.length ? related : PRODUCTS.filter(p=>p.id!==product.id).slice(0,4)).map(productCard).join("");
+
+  document.addEventListener("DOMContentLoaded", () => {
+    getWishlist().forEach(id => {
+      document.querySelectorAll(`[data-wishlist-btn="${id}"]`).forEach(b => b.classList.add("active"));
+    });
+  });
+</script>
+</body>
+</html>

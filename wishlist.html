@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Wishlist — Souk Central</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner container">
+    <a href="index.html" class="brand"><span class="mark">SC</span> Souk Central</a>
+    <button class="nav-toggle" data-nav-toggle aria-label="Toggle navigation" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="main-nav" data-main-nav aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Shop</a></li>
+        <li><a href="vendor.html">Vendors</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" data-theme-toggle><span class="theme-icon">☾</span><span class="theme-label">Dark</span></button>
+        <a href="wishlist.html" class="icon-btn" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          <span class="badge-count" data-wishlist-count style="display:none">0</span>
+        </a>
+        <a href="cart.html" class="icon-btn" aria-label="Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+          <span class="badge-count" data-cart-count style="display:none">0</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-banner">
+    <div class="container">
+      <span class="eyebrow">Pieces you're keeping an eye on</span>
+      <h1 style="margin:.3rem 0 .2rem;">Your wishlist</h1>
+    </div>
+  </div>
+
+  <div class="container section">
+    <div class="breadcrumb"><a href="index.html">Home</a><span class="sep">/</span>Wishlist</div>
+
+    <div class="grid grid-4" id="wishlistGrid"></div>
+
+    <div id="wishlistEmpty" class="empty-state" style="display:none;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+      <h3>Your wishlist is empty</h3>
+      <p>Tap the heart icon on any product to save it here for later.</p>
+      <a href="products.html" class="btn btn-primary">Browse the bazaar</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><a href="index.html" class="brand" style="color:#fff;"><span class="mark">SC</span> Souk Central</a><p style="margin-top:.9rem; font-size:.85rem; max-width:32ch;">A multi-vendor bazaar bringing independent Pakistani makers online, one stall at a time.</p></div>
+    <div><h5>Shop</h5><ul><li><a href="products.html">All products</a></li><li><a href="vendor.html">All vendors</a></li><li><a href="wishlist.html">Wishlist</a></li><li><a href="cart.html">Cart</a></li></ul></div>
+    <div><h5>Company</h5><ul><li><a href="contact.html">Contact us</a></li><li><a href="#">Become a vendor</a></li><li><a href="#">About Souk Central</a></li></ul></div>
+    <div><h5>Support</h5><ul><li><a href="#">Shipping & returns</a></li><li><a href="#">FAQs</a></li><li><a href="contact.html">Help centre</a></li></ul></div>
+  </div>
+  <div class="container footer-bottom"><span>© 2026 Souk Central. Built for Aptura Tech Solutions internship task.</span><span>Karachi, Pakistan</span></div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  function ratingStars(){ return `<svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.2 1.4 6.5L10 15l-5.7 3.3 1.4-6.5L1 7.6l6.4-.7z"/></svg>`; }
+
+  function wishlistCard(p){
+    const vendor = getVendor(p.vendorId);
+    return `
+    <article class="product-card">
+      <div class="product-media">
+        <button class="wishlist-btn active" aria-label="Remove from wishlist" onclick="removeWishlistItem('${p.id}')">
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+        </button>
+        ${productMediaHtml(p, {w:400, h:300})}
+      </div>
+      <div class="product-body">
+        <span class="product-vendor">${vendor.name} · ${vendor.stall}</span>
+        <h3 class="product-title"><a href="product-details.html?id=${p.id}">${p.title}</a></h3>
+        <div class="rating">${ratingStars()} ${p.rating} <span>(${p.reviews})</span></div>
+        <div class="product-price-row"><span class="price">${formatPKR(p.price)}</span></div>
+        <button class="btn btn-dark btn-block btn-sm add-cart-btn" onclick="addToCart('${p.id}',1)">Add to cart</button>
+      </div>
+    </article>`;
+  }
+
+  function renderWishlist(){
+    const ids = getWishlist();
+    const items = ids.map(getProduct).filter(Boolean);
+    document.getElementById("wishlistGrid").style.display = items.length ? "grid" : "none";
+    document.getElementById("wishlistEmpty").style.display = items.length ? "none" : "block";
+    document.getElementById("wishlistGrid").innerHTML = items.map(wishlistCard).join("");
+  }
+  function removeWishlistItem(id){
+    removeFromWishlist(id);
+    renderWishlist();
+    showToast("Removed from wishlist");
+  }
+
+  renderWishlist();
+</script>
+</body>
+</html>

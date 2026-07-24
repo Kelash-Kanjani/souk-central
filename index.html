@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Souk Central — A Multi-Vendor Bazaar Marketplace</title>
+<meta name="description" content="Souk Central connects independent artisans and vendors across Pakistan with shoppers looking for handmade textiles, spices, jewellery and décor.">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- ===== HEADER ===== -->
+<header class="site-header">
+  <div class="header-inner container">
+    <a href="index.html" class="brand"><span class="mark">SC</span> Souk Central</a>
+    <button class="nav-toggle" data-nav-toggle aria-label="Toggle navigation" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="main-nav" data-main-nav aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Shop</a></li>
+        <li><a href="vendor.html">Vendors</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" data-theme-toggle><span class="theme-icon">☾</span><span class="theme-label">Dark</span></button>
+        <a href="wishlist.html" class="icon-btn" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          <span class="badge-count" data-wishlist-count style="display:none">0</span>
+        </a>
+        <a href="cart.html" class="icon-btn" aria-label="Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+          <span class="badge-count" data-cart-count style="display:none">0</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>TEXTILES</span><span>·</span><span>SPICES & FOOD</span><span>·</span><span>JEWELLERY</span><span>·</span><span>LEATHER GOODS</span><span>·</span><span>HOME & DÉCOR</span><span>·</span>
+      <span>TEXTILES</span><span>·</span><span>SPICES & FOOD</span><span>·</span><span>JEWELLERY</span><span>·</span><span>LEATHER GOODS</span><span>·</span><span>HOME & DÉCOR</span><span>·</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">100+ independent vendors · pan-Pakistan</p>
+        <h1>One bazaar, every stall, no travel required.</h1>
+        <p class="lede">Souk Central brings together weavers, spice grinders, silversmiths and potters from across the country onto a single street of stalls — browse, compare vendors, and check out once.</p>
+        <div class="hero-actions">
+          <a href="products.html" class="btn btn-primary">Browse the bazaar</a>
+          <a href="vendor.html" class="btn btn-outline" style="color:#fff;">Meet the vendors</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><b>118</b><span>Active Vendors</span></div>
+          <div class="hero-stat"><b>2,340</b><span>Products Listed</span></div>
+          <div class="hero-stat"><b>4.7</b><span>Avg. Vendor Rating</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="stall-mini"><span class="num">STALL 14</span><h4>Indus Loom Co.</h4><p>Ajrak & block-print textiles</p></div>
+        <div class="stall-mini"><span class="num">STALL 07</span><h4>Karez Spice House</h4><p>Stone-ground masalas</p></div>
+        <div class="stall-mini"><span class="num">STALL 19</span><h4>Thar Silver</h4><p>Oxidised silver jewellery</p></div>
+        <div class="stall-mini"><span class="num">STALL 03</span><h4>Naqsh Leatherwork</h4><p>Hand-stitched leather</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CATEGORY STRIP ===== -->
+  <section class="section" style="padding-bottom:0;">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Browse by lane</span><h2>Shop the bazaar by category</h2></div>
+      </div>
+      <div class="cat-strip" id="catStrip"></div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURED PRODUCTS ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Fresh off the stall</span><h2>Featured products</h2><p>A rotating pick of what's selling well across the bazaar this week.</p></div>
+        <a href="products.html" class="btn btn-outline">View all products</a>
+      </div>
+      <div class="grid grid-4" id="featuredGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== VENDOR SPOTLIGHT ===== -->
+  <section class="section" style="background:var(--surface-2);">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Who's behind the stall</span><h2>Vendor spotlight</h2><p>Every purchase on Souk Central goes straight to the maker — no middle layer of resellers.</p></div>
+        <a href="vendor.html" class="btn btn-outline">View all vendors</a>
+      </div>
+      <div class="grid grid-4" id="vendorGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Three stops through the lane</span><h2>How Souk Central works</h2></div>
+      </div>
+      <div class="grid grid-3">
+        <div><span class="stall-tag gold">01</span><h3 style="margin-top:.8rem;">Walk the stalls</h3><p style="color:var(--text-muted);">Filter by category, price or vendor city to find exactly what you're after.</p></div>
+        <div><span class="stall-tag gold">02</span><h3 style="margin-top:.8rem;">Fill your basket</h3><p style="color:var(--text-muted);">Add pieces from as many vendors as you like — your cart holds the whole bazaar.</p></div>
+        <div><span class="stall-tag gold">03</span><h3 style="margin-top:.8rem;">One checkout</h3><p style="color:var(--text-muted);">Pay once. Each vendor ships their own stall's items straight to your door.</p></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a href="index.html" class="brand" style="color:#fff;"><span class="mark">SC</span> Souk Central</a>
+      <p style="margin-top:.9rem; font-size:.85rem; max-width:32ch;">A multi-vendor bazaar bringing independent Pakistani makers online, one stall at a time.</p>
+    </div>
+    <div>
+      <h5>Shop</h5>
+      <ul>
+        <li><a href="products.html">All products</a></li>
+        <li><a href="vendor.html">All vendors</a></li>
+        <li><a href="wishlist.html">Wishlist</a></li>
+        <li><a href="cart.html">Cart</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Company</h5>
+      <ul>
+        <li><a href="contact.html">Contact us</a></li>
+        <li><a href="#">Become a vendor</a></li>
+        <li><a href="#">About Souk Central</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Support</h5>
+      <ul>
+        <li><a href="#">Shipping & returns</a></li>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="contact.html">Help centre</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 Souk Central. Built for Aptura Tech Solutions internship task.</span>
+    <span>Karachi, Pakistan</span>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  function ratingStars(){ return `<svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.2 1.4 6.5L10 15l-5.7 3.3 1.4-6.5L1 7.6l6.4-.7z"/></svg>`; }
+
+  function productCard(p){
+    const vendor = getVendor(p.vendorId);
+    return `
+    <article class="product-card">
+      <div class="product-media">
+        ${p.badge ? `<span class="stall-tag gold tag-corner">${p.badge}</span>` : ""}
+        <button class="wishlist-btn" data-wishlist-btn="${p.id}" aria-label="Save to wishlist" onclick="toggleWishlist('${p.id}', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+        </button>
+        ${productMediaHtml(p, {w:400, h:300})}
+      </div>
+      <div class="product-body">
+        <span class="product-vendor">${vendor.name} · ${vendor.stall}</span>
+        <h3 class="product-title"><a href="product-details.html?id=${p.id}">${p.title}</a></h3>
+        <div class="rating">${ratingStars()} ${p.rating} <span>(${p.reviews})</span></div>
+        <div class="product-price-row">
+          <span class="price">${p.oldPrice ? `<span class="strike">${formatPKR(p.oldPrice)}</span>` : ""}${formatPKR(p.price)}</span>
+        </div>
+        <button class="btn btn-dark btn-block btn-sm add-cart-btn" onclick="addToCart('${p.id}',1)">Add to cart</button>
+      </div>
+    </article>`;
+  }
+
+  function vendorCard(v){
+    return `
+    <article class="vendor-card">
+      <div class="vendor-avatar">${v.initials}</div>
+      <h3><a href="vendor.html?id=${v.id}" style="color:inherit;">${v.name}</a></h3>
+      <p style="color:var(--text-muted); font-size:.85rem;">${v.category} · ${v.city}</p>
+      <div class="rating" style="justify-content:center;">${ratingStars()} ${v.rating} <span>(${v.reviews})</span></div>
+      <span class="stall-tag outline">${v.stall}</span>
+    </article>`;
+  }
+
+  const categories = [...new Set(PRODUCTS.map(p => p.category))];
+  document.getElementById("catStrip").innerHTML = categories.map(c =>
+    `<a class="cat-pill" href="products.html?category=${encodeURIComponent(c)}">${c}</a>`
+  ).join("");
+
+  document.getElementById("featuredGrid").innerHTML = PRODUCTS.slice(0,4).map(productCard).join("");
+  document.getElementById("vendorGrid").innerHTML = VENDORS.slice(0,4).map(vendorCard).join("");
+
+  document.addEventListener("DOMContentLoaded", () => {
+    getWishlist().forEach(id => {
+      document.querySelectorAll(`[data-wishlist-btn="${id}"]`).forEach(b => b.classList.add("active"));
+    });
+  });
+</script>
+</body>
+</html>
